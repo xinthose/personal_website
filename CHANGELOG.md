@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 (12/24/2026)
+
+- update packages (Angular 21 to 22)
+
 ## 1.3.1 (6/27/2026)
 
 - *Bug*: display Old Testament books before New Testament
