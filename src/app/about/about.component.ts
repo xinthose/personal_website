@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // Services
 import { BibleService } from "@app/bible.service";
@@ -17,6 +17,7 @@ import myPackage from "../../../package.json";
         FontAwesomeModule,
     ],
     templateUrl: './about.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./about.component.scss']
 })
 export class AboutComponent implements OnInit {

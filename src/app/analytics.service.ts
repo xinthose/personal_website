@@ -3,14 +3,14 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
 declare global {
-  interface Window { gtag?: (...args: any[]) => void; }
+  interface Window { gtag?: (...args: unknown[]) => void; }
 }
 
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
   private router = inject(Router);
 
-  initPageViewTracking(measurementId: string) {
+  initPageViewTracking() {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(() => {

@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild, ViewEncapsulation, AfterViewInit, isDevMode } from "@angular/core";
-import { Router, ActivatedRoute, ParamMap } from "@angular/router";
+import { Component, OnInit, ViewChild, AfterViewInit, isDevMode, ChangeDetectionStrategy } from "@angular/core";
+import { Router, ActivatedRoute } from "@angular/router";
 
 // Forms
 import { FormsModule } from '@angular/forms';
@@ -37,8 +37,8 @@ import config from "../../assets/config.json";
     KENDO_INPUTS
   ],
   templateUrl: "./bible.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ["./bible.component.scss"],
-  //encapsulation: ViewEncapsulation.None
 })
 export class BibleComponent implements OnInit, AfterViewInit {
   public logID: string = "BibleComponent.";
@@ -79,7 +79,7 @@ export class BibleComponent implements OnInit, AfterViewInit {
   defaultItemVerse: VerseIntf = { verseName: "Select Verse", verseId: 0, chapterId: 0, bookId: 0 };
 
   // dropdown data
-  dataBooks: any; // leave as any type for grouping
+  dataBooks: BookIntf[] = [];
   dataBooksGrouped!: GroupResult[];
   dataChapters: Array<ChapterIntf> = [];
   dataVerses: Array<VerseIntf> = [];
@@ -118,7 +118,7 @@ export class BibleComponent implements OnInit, AfterViewInit {
     this.dataBooksGrouped = groupBy(this.dataBooks, [{
       field: "subcategory",
       dir: "desc"
-    }]);
+    }]) as GroupResult[];
 
     this.dataChapters = await this.bibleService.fetchChapters();
     this.dataVerses = await this.bibleService.fetchVerses();
@@ -222,10 +222,6 @@ export class BibleComponent implements OnInit, AfterViewInit {
   handleSelectedVerseStart(verseId: number) {
     // verse selected
     if (verseId) {
-      const verse = this.dataVerses.find((verse: VerseIntf) => {
-        return verse.verseId == verseId
-      });
-
       // set verse end same as beginning if it was empty or less in value
       if ((!this.selectedVerseEnd) || (this.selectedVerseStart > this.selectedVerseEnd)) {
         this.disableSelectedVerseEnd = false;
@@ -255,13 +251,13 @@ export class BibleComponent implements OnInit, AfterViewInit {
   }
 
   // switch changes
-  abbreviateBookChange(value: boolean) {
+  abbreviateBookChange() {
     if (this.showVerse) {
       this.setBibleInfo();
     }
   }
 
-  showVerseNumbersChange(value: boolean) {
+  showVerseNumbersChange() {
     if (this.showVerse) {
       this.setBibleInfo();
     }
@@ -279,15 +275,9 @@ export class BibleComponent implements OnInit, AfterViewInit {
     const book = this.dataBooks.find((book: BookIntf) => {
       return book.bookId == this.selectedBook
     });
-    const chapter = this.dataChapters.find((chapter: ChapterIntf) => {
-      return chapter.chapterId == this.selectedChapter
-    });
-    const verseStart = this.dataVerses.find((verse: VerseIntf) => {
-      return verse.verseId == this.selectedVerseStart
-    });
-    const verseEnd = this.dataVerses.find((verse: VerseIntf) => {
-      return verse.verseId == this.selectedVerseEnd
-    });
+    if (!book) {
+      return;
+    }
 
     // get data
     const bookName = book.bookName;
@@ -302,20 +292,10 @@ export class BibleComponent implements OnInit, AfterViewInit {
       console.debug("numVerses = " + numVerses.toString());
     }
 
-    // get chapter and verse name
-    const chapterName: string = chapter ? chapter.chapterName : "";
-    const verseNameStart: string = verseStart ? verseStart.verseName : "";
-
-    // find ending verse
-    let verseNameEnd = "";
-    if (this.selectedVerseEnd) {
-      verseNameEnd = verseEnd ? verseEnd.verseName : "";
-    }
-
     // build verse text
     let verseText = "";
     for (let index = 0; index < numVerses; index++) {
-      let passage = this.bibleBook.chapters[this.selectedChapter - 1].verses[this.selectedVerseStart + index - 1].text;
+      const passage = this.bibleBook.chapters[this.selectedChapter - 1].verses[this.selectedVerseStart + index - 1].text;
       if (this.showVerseNumbers) {
         verseText += "[" + (this.selectedVerseStart + index).toString() + "] ";
         verseText += passage + " ";
@@ -356,12 +336,12 @@ export class BibleComponent implements OnInit, AfterViewInit {
     this.showAnimation = !this.showAnimation;
   }
 
-  shareBibleVerse(e: any) {
+  shareBibleVerse(e: { text: string }) {
     try {
       switch (e.text) {
         case this.shareBibleVerseData[0].text:  // Copy Link
           // save selected verse in parameters
-          const searchArr: Array<Number> = [];
+          const searchArr: number[] = [];
           searchArr.push(this.selectedBook);
           searchArr.push(this.selectedChapter);
           searchArr.push(this.selectedVerseStart);

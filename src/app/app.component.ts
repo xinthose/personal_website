@@ -1,11 +1,10 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router } from "@angular/router";
 import { KENDO_BUTTONS } from "@progress/kendo-angular-buttons";
 import { KENDO_ICONS } from "@progress/kendo-angular-icons";
 import { KENDO_INDICATORS } from "@progress/kendo-angular-indicators";
 import { KENDO_LAYOUT } from "@progress/kendo-angular-layout";
 import { KENDO_NAVIGATION } from "@progress/kendo-angular-navigation";
-import { bellIcon, menuIcon, SVGIcon } from "@progress/kendo-svg-icons";
 
 // Services
 import { BibleService } from "@app/bible.service";
@@ -30,6 +29,7 @@ import { Subscription } from "rxjs";
     KENDO_BUTTONS,
   ],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnDestroy {
@@ -67,7 +67,7 @@ export class AppComponent implements OnDestroy {
     });
 
     // analytics
-    this.analytics.initPageViewTracking('G-SD2BG9TGQP');
+    this.analytics.initPageViewTracking();
   }
 
   private resetSelection(): void {

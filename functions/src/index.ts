@@ -7,6 +7,7 @@
  * See a full list of supported triggers at https://firebase.google.com/docs/functions
  */
 
+import type {Response} from "express";
 import {setGlobalOptions} from "firebase-functions";
 import {onRequest} from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
@@ -24,7 +25,7 @@ const VALID_PINS = new Set(["1611"]);
  * @param response Express-style response object
  * @param twiml Twilio VoiceResponse object
  */
-function sendTwiML(response: any, twiml: twilio.twiml.VoiceResponse) {
+function sendTwiML(response: Response, twiml: twilio.twiml.VoiceResponse) {
   response.type("text/xml");
   response.status(200).send(twiml.toString());
 }

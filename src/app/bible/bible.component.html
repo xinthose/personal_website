@@ -64,14 +64,14 @@
                 <li class="list-group-item">
                   <span>Abbreviate Book</span>
                   <br />
-                  <kendo-switch [(ngModel)]="abbreviateBook" (valueChange)="abbreviateBookChange($event)"
+                  <kendo-switch [(ngModel)]="abbreviateBook" (valueChange)="abbreviateBookChange()"
                     [onLabel]="'Yes'" [offLabel]="'No'" [disabled]="!showVerse"></kendo-switch>
                 </li>
                 <!-- Show Inline Verse Numbers -->
                 <li class="list-group-item">
                   <span>Show Inline Verse Numbers</span>
                   <br />
-                  <kendo-switch [(ngModel)]="showVerseNumbers" (valueChange)="showVerseNumbersChange($event)"
+                  <kendo-switch [(ngModel)]="showVerseNumbers" (valueChange)="showVerseNumbersChange()"
                     [onLabel]="'Yes'" [offLabel]="'No'" [disabled]="!showVerse"></kendo-switch>
                 </li>
               </ul>

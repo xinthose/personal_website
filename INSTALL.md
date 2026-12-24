@@ -1,5 +1,16 @@
 # Xinthose Installation
 
+## Install the existing site and Firebase Functions
+
+Use Node.js 26 for both projects. Put the [Telerik license key](https://www.telerik.com/account/your-licenses/license-keys) in `telerik-license.txt` at the repository root. The site activates it during installation.
+
+Run these commands from the repository root.
+
+```sh
+npm ci
+npm --prefix functions ci
+```
+
 ## Create App (client directory)
 
 - `ng new personal-website --style=scss --routing=true`
@@ -36,9 +47,17 @@
 
 ## How to Update Repository Packages
 
-- `npm i -g npm-check-updates`
-- `ncu`
-- `ncu -u`
+Check both projects with `npm outdated` and `npm --prefix functions outdated`. Keep TypeScript on 6.0.x while using [Angular 22](https://angular.dev/reference/versions) and typescript-eslint 8.77. Update each lockfile with its matching manifest.
+
+Run the following checks after updating.
+
+```sh
+npm run lint
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+npm --prefix functions run lint
+npm --prefix functions run build
+```
 
 ## Hosting Website with Firebase
 
@@ -57,11 +76,6 @@
 - `firebase init`
   - select "Cloud Functions"
 - `firebase deploy --only functions`
-
-## Troubleshooting
-
-- `ERROR in The Angular Compiler requires TypeScript >=3.6.4 and <3.9.0 but 3.9.7 was found instead.`
-  - `npm i typescript@">=5.2.0 <5.3.0"`
 
 ## References
 
